@@ -28,6 +28,18 @@ export default function Gigs() {
     }
     load();
   }, []);
+  
+async function deleteGig(id: number) {
+  if (!confirm("Delete this gig?")) return;
+
+  const { error } = await supabase
+    .from("gigs")
+    .delete()
+    .eq("id", id);
+
+  if (error) alert(error.message);
+  else setGigs(gigs.filter((g) => g.id !== id));
+}
 
   return (
     <main className="min-h-screen bg-black text-white p-6">
@@ -47,6 +59,12 @@ export default function Gigs() {
             <a href={`https://wa.me/233${gig.phone.slice(1)}`} target="_blank" className="block text-center mt-4 bg-green-500 text-black py-2 rounded-full font-bold">
               WhatsApp
             </a>
+            <button
+  onClick={() => deleteGig(gig.id)}
+  className="block w-full text-center mt-2 bg-red-600 text-white font-bold py-2 rounded-xl"
+>
+  Delete
+</button>
           </div>
         ))}
       </div>
