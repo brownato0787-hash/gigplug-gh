@@ -16,6 +16,7 @@ type Gig = {
 
 export default function Gigs() {
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [mineOnly, setMineOnly] = useState(false);
   const [search, setSearch] = useState("");
   const [gigs, setGigs] = useState<Gig[]>([]);
@@ -24,6 +25,7 @@ export default function Gigs() {
     async function load() {
       const { data: { user } } = await supabase.auth.getUser();
 setCurrentUserId(user?.id ?? null);
+setIsAdmin(user?.email === "brownato0787@gmail.com"); 
       const { data, error } = await supabase
         .from("gigs")
         .select("*")
@@ -88,7 +90,7 @@ const filteredGigs = gigs.filter((gig) => {
             <a href={`https://wa.me/233${gig.phone.slice(1)}?text=${encodeURIComponent(`Hello, I saw your ${gig.instrument} gig at ${gig.location} on GigPlug. Is it still available?`)}`} target="_blank" className="block text-center mt-3 bg-green-600 text-white font-bold py-2 rounded-xl">
               WhatsApp
             </a>
-            {currentUserId === gig.user_id && (
+            {(currentUserId === gig.user_id || isAdmin) && (
               <>
             <button
   onClick={() => deleteGig(gig.id)}

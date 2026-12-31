@@ -1,9 +1,17 @@
+"use client";
+import { useEffect, useState } from "react";
+import { supabase } from "./lib/supabase";
+
 export default function Home() {
+  const [user, setUser] = useState<any>(null);
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data }) => setUser(data.user));
+  }, []);
   return (
     <main className="min-h-screen bg-black text-white">
       <nav className="flex justify-between items-center p-6">
         <h1 className="text-2xl font-bold text-yellow-400">GigPlug GH 🇬🇭</h1>
-        <a href="/post-gig" className="bg-yellow-400 text-black px-5 py-2 rounded-full font-bold">Post a Gig</a>
+        <a href={user ? "/post-gig" : "/login"} className="bg-yellow-400 text-black px-5 py-2 rounded-full font-bold">Post a Gig</a>
       </nav>
 
       <section className="text-center px-6 py-20">
@@ -17,7 +25,7 @@ export default function Home() {
 
         <div className="flex justify-center gap-4 mt-10">
           <a href="/gigs" className="bg-yellow-400 text-black px-8 py-4 rounded-full font-bold">Find a Gig</a>
-          <a href="/post-gig" className="border border-zinc-700 px-8 py-4 rounded-full font-bold">Post a Gig</a>
+          <a href={user ? "/post-gig" : "/login"} className="border border-zinc-700 px-8 py-4 rounded-full font-bold">Post a Gig</a>
         </div>
       </section>
 
