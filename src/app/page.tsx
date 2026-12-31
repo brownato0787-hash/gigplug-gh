@@ -10,8 +10,8 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-black text-white">
       <nav className="flex justify-between items-center p-6">
-        <h1 className="text-2xl font-bold text-yellow-400">GigPlug GH 🇬🇭</h1>
-        <a href={user ? "/post-gig" : "/login"} className="bg-yellow-400 text-black px-5 py-2 rounded-full font-bold">Post a Gig</a>
+        <h1 className="text-xl sm:text-2xl whitespace-nowrap font-bold text-yellow-400">GigPlug GH 🇬🇭</h1>
+        <a href={user ? "/post-gig" : "/login"} className="bg-yellow-400 text-black px-4 py-2 whitespace-nowrap rounded-full font-bold">Post a Gig</a>
       </nav>
 
       <section className="text-center px-6 py-20">
@@ -24,8 +24,8 @@ export default function Home() {
         </p>
 
         <div className="flex justify-center gap-4 mt-10">
-          <a href="/gigs" className="bg-yellow-400 text-black px-8 py-4 rounded-full font-bold">Find a Gig</a>
-          <a href={user ? "/post-gig" : "/login"} className="border border-zinc-700 px-8 py-4 rounded-full font-bold">Post a Gig</a>
+          <a href="/gigs" className="bg-yellow-400 text-blackpx-5 sm:px-8 py-4 whitespace-nowrap rounded-full font-bold">Find a Gig</a>
+          <a href={user ? "/post-gig" : "/login"} className="border border-zinc-700px-5 sm:px-8 py-4 whitespace-nowrap rounded-full font-bold">Post a Gig</a>
         </div>
       </section>
 
