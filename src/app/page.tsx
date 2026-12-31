@@ -23,10 +23,9 @@ export default function Home() {
           Drummers, keyboardists, bassists, saxophonists and guitarists across Ghana. Post your gig, connect on WhatsApp.
         </p>
 
-        <div className="flex justify-center gap-4 mt-10">
-          <a href="/gigs" className="bg-yellow-400 text-blackpx-5 sm:px-8 py-4 whitespace-nowrap rounded-full font-bold">Find a Gig</a>
-          <a href={user ? "/post-gig" : "/login"} className="border border-zinc-700px-5 sm:px-8 py-4 whitespace-nowrap rounded-full font-bold">Post a Gig</a>
-        </div>
+        <div className="flex justify-center gap-3 mt-10 px-4">
+  <a href="/gigs" className="bg-yellow-400 text-black px-4 sm:px-8 py-3 sm:py-4 text-sm sm:text-base whitespace-nowrap rounded-full font-semibold">Browse Gigs</a>
+  <a href={user ? "/post-gig" : "/login"} className="border border-zinc-700 px-4 sm:px-8 py-3 sm:py-4 text-sm sm:text-base whitespace-nowrap rounded-full font-semibold">Post a Gig</a></div>
       </section>
 
       <section className="grid md:grid-cols-3 gap-4 px-6 pb-20 max-w-5xl mx-auto">
