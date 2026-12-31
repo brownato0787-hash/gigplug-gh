@@ -28,13 +28,13 @@ export default function Navbar() {
 
   return (
     <nav className="flex items-center justify-between border-b p-4">
-      <Link href="/" className="font-bold">GigPlug GH</Link>
-      <div className="flex items-center gap-4">
+     <Link href="/" className="font-bold whitespace-nowrap">GigPlug GH</Link>
+      <div className="flex items-center gap-3 sm:gap-4 text-sm sm:text-base whitespace-nowrap">
         <Link href="/gigs">Gigs</Link>
-        <Link href="/post-gig">Post a Gig</Link>
+        <Link href={email ? "/post-gig" : "/login"}>Post a Gig</Link>
         {email ? (
           <>
-            <span className="text-sm">{email}</span>
+            <span className="hidden sm:inline text-sm">{email}</span>
             <button onClick={logout} className="rounded bg-black px-3 py-1 text-white">
               Logout
             </button>
